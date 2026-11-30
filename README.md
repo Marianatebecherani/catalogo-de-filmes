@@ -4,7 +4,7 @@ Aplicação para registrar filmes assistidos, manter uma lista "Quero assistir",
 
 ## Situação
 
-Estrutura inicial do repositório. Ainda não há aplicação, dependências nem comandos de execução. Cada componente será documentado no próprio README à medida que for implementado.
+Em desenvolvimento. Já existe o MongoDB local com Docker Compose ([infra/](infra/README.md)); o backend e o frontend ainda não foram implementados. Cada componente será documentado no próprio README à medida que for implementado.
 
 ## Stack prevista
 
