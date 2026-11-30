@@ -8,8 +8,9 @@ services:
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_USUARIO:-catalogo}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_SENHA:-catalogo}
+    # Porta 27018 no computador: a 27017 costuma estar ocupada por um MongoDB instalado no sistema.
     ports:
-      - "${MONGO_PORTA:-27017}:27017"
+      - "${MONGO_PORTA:-27018}:27017"
     volumes:
       - mongodb_dados:/data/db
       - mongodb_config:/data/configdb

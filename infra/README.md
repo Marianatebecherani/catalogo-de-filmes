@@ -10,12 +10,14 @@ Configurações para executar os serviços da aplicação em ambiente local.
 
 | Serviço | Imagem | Porta padrão | Descrição |
 | --- | --- | --- | --- |
-| `mongodb` | `mongo:8.0` | 27017 | Banco da aplicação (`catalogo`) e banco de testes (`catalogo_test`). |
+| `mongodb` | `mongo:8.0` | 27018 | Banco da aplicação (`catalogo`) e banco de testes (`catalogo_test`). |
+
+A porta padrão no computador é 27018, e não a 27017 convencional, porque a 27017 costuma estar ocupada por um MongoDB instalado no próprio sistema (por exemplo, como serviço do Windows). Nesse caso, o Docker publica a porta sem erro, mas as conexões em `localhost:27017` chegam ao MongoDB do sistema, e o sintoma é uma falha de autenticação. Dentro do container, o MongoDB continua na 27017.
 
 O MongoDB cria cada banco na primeira gravação, então não há script de inicialização. A autenticação está ativada com um usuário administrador (`root`), criado na primeira inicialização do volume. Ele serve apenas ao ambiente local e se autentica no banco `admin`, o que exige `authSource=admin` na URL de conexão:
 
 ```text
-mongodb://catalogo:catalogo@localhost:27017/?authSource=admin
+mongodb://catalogo:catalogo@localhost:27018/?authSource=admin
 ```
 
 Os dados ficam nos volumes `catalogo-de-filmes_mongodb_dados` e `catalogo-de-filmes_mongodb_config`.
@@ -32,9 +34,9 @@ cp infra/.env.example infra/.env
 | --- | --- | --- |
 | `MONGO_USUARIO` | `catalogo` | Usuário administrador. |
 | `MONGO_SENHA` | `catalogo` | Senha do administrador. |
-| `MONGO_PORTA` | `27017` | Porta publicada no computador. |
+| `MONGO_PORTA` | `27018` | Porta publicada no computador. |
 
-Usuário e senha só são aplicados quando o volume é criado. Para trocá-los depois, recrie o volume (o que apaga os dados) ou altere o usuário pelo `mongosh`. Se a porta 27017 já estiver em uso, defina outra em `MONGO_PORTA` e ajuste a URL de conexão do backend.
+Usuário e senha só são aplicados quando o volume é criado. Para trocá-los depois, recrie o volume (o que apaga os dados) ou altere o usuário pelo `mongosh`. Se a porta 27018 também estiver em uso, defina outra em `MONGO_PORTA` e ajuste a URL de conexão do backend.
 
 ## Comandos
 
