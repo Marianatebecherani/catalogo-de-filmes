@@ -1,0 +1,25 @@
+name: catalogo-de-filmes
+
+services:
+  mongodb:
+    image: mongo:8.0
+    container_name: catalogo-mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USUARIO:-catalogo}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_SENHA:-catalogo}
+    ports:
+      - "${MONGO_PORTA:-27017}:27017"
+    volumes:
+      - mongodb_dados:/data/db
+      - mongodb_config:/data/configdb
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand('ping').ok ? 0 : 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  mongodb_dados:
+  mongodb_config:
